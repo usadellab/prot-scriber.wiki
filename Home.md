@@ -8,7 +8,7 @@ The module should expose a single annotation function. This function receives a 
 
 #### Main annotation function `generateHumanReadableDescription( candidateHRDs: Vec<String> )` specification
 
-The input will be all not blacklisted, so "worthy" candidate descriptions. These are already pre-processed Descriptions taken from sequence similarity search results (Blast Hits). Pre-processing involves stripping of uninformative parts, like species information, and blacklisting, i.e. throwing away uninformative descriptions like "putative uncharacterized protein".
+The input, i.e. the `candidateHRDs` vector will already be the result of having filtered out blacklisted candidate descriptions. Also the input vector will already be filtered descriptions, so not needed parts (sub-strings) will have been removed. Thus, the input vector consists of "worthy" candidate descriptions only and are already pre-processed descriptions taken from sequence similarity search results (Blast Hits). So the pre-processing actually implements (i) removing (blacklisting) candidate descriptions and (ii) the stripping of uninformative parts, like species information.
 
 The annotation function should implement the following steps. Ideally each of these steps is implemented in a separate function, so we adhere to common software design principles like "separation of concern" and we can make each function a single issue to be implemented by one of our team members.
 
