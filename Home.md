@@ -1,5 +1,15 @@
 # Development Wiki
 
+## prot-scriber terminology
+
+### Candidate description
+
+This is a `String` taken from a Blast Hit's `stitle`, which has been parsed so that uninformative parts are cut away and it must have successfully passed the blacklist filtering. For example `alcohol dehydrogenase`. A candidate description can also be interpreted as mathematical set of words. The filtered `stitle` is split using a regular expression and the resulting words represent the candidate description. 
+
+### Phrase
+
+A phrase is `Vec<String>` of words. It is a subset of a candidate description, created by building power-set of a candidate description. A power set is the set of all subsets of a source, including the source set itself. A phrase can also be referred to in the context of a `String`, i.e. its words concatonated and separated by ` ` into a single string.  
+
 ## User stories
 
 ### Implement annotation module
