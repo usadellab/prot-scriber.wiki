@@ -44,3 +44,18 @@ Some tips:
 
 * look at `./src/default.rs` to see how to define global constants
 * Use Visual Studio Code with the Rust language server `Rust Analyzer` and the respective VSCode plugin.
+
+## First test run
+
+On our institute's cluster go to directory:
+
+`/mnt/data/asis/prot-scriber/Faba_Gene_Families`
+
+You will find a gene family file there:
+`pSONIC.txt`
+
+Also you find two Blast output tables there:
+* `input_queries_vs_Swissprot_blastout.txt`
+* `input_queries_vs_trembl_blastout.txt`
+
+As soon as prot-scriber is ready, please run it on these gene families.
