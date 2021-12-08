@@ -33,10 +33,12 @@ Note that prot-scriber processes all words in lower-case.
 7. Score the phrases from step 6 based on their to be scored words (informative words). Scoring should be done using the sum of _centered_ inverse information content (see R implementation and above presentation for details on the formula).
 8. Select the highest scoring phrase. If several phrases have the same score, select the longest one, where length considers _not_ scored (un-informative) words.
 
-Step 7 is the output.
+The last step is the output.
 
 Some remarks:
 
+* Make sure that after scaling values above one are set to one - avoid rounding issues in doing so.
+* Make sure the inverse information content is never negative. Only centering creates negative values. 
 * The above word-sets should actually be vectors, that retain the order of the words as they appear in the original candidate description this subset was built from. 
 * The above power-set would be power-vectors and let's call them **phrases**
 * Splitting into word-sets and a function for regular expression filtering already exist in the Rust implementation. Make sure the wheel is _not_ reinvented.
