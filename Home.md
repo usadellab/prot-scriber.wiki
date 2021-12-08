@@ -30,7 +30,7 @@ Note that prot-scriber processes all words in lower-case.
 4. Build word-frequencies as a HashMap of keys informative words and values number of occurrences in all of the input candidate descriptions. Note that the frequency comes from the source (input) candidate descriptions, and _not_ the phrases!
 5. Normalize frequencies to range from `(0,1]`, by division with highest frequency.
 6. Build power-sets of these candidate descriptions, i.e. all subsets of the candidate description word-set, including the candidate set itself. The resulting sub-sets are called "Phrases". Make sure that each phrase word set only appears once! (Build a set of phrases, not Vector of phrases) Each phrase should be a vector of words, that (i) retains the order of words as they appear in the input candidate description, and (ii) enables access to single words by vector-index.
-7. Score the phrases from step 5 based on their to be scored words (informative words). Scoring should be done using the sum of _centered_ inverse information content (see R implementation and above presentation for details on the formula).
+7. Score the phrases from step 6 based on their to be scored words (informative words). Scoring should be done using the sum of _centered_ inverse information content (see R implementation and above presentation for details on the formula).
 8. Select the highest scoring phrase. If several phrases have the same score, select the longest one, where length considers _not_ scored (un-informative) words.
 
 Step 7 is the output.
